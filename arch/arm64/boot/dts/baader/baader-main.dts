@@ -190,6 +190,13 @@
 	};
 };
 
+&i2c2 {
+	clock-frequency = <400000>;
+	pinctrl-names = "default";
+	pinctrl-0 = <&pinctrl_i2c2>;
+	status = "okay";
+};
+
 &snvs_pwrkey {
 	status = "okay";
 };
@@ -227,6 +234,13 @@
 		size = <8192>;
 		address-width = <16>;
 	};
+};
+
+&ecspi3 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&pinctrl_ecspi3>;
+	cs-gpios = <&gpio5 25 GPIO_ACTIVE_LOW>;
+	status = "okay";
 };
 
 &uart1 {
@@ -386,6 +400,8 @@
 
 	pinctrl_gpio1: gpio1grp {
 		fsl,pins = <
+			MX8MP_IOMUXC_GPIO1_IO01__GPIO1_IO01 0x40
+			MX8MP_IOMUXC_GPIO1_IO06__GPIO1_IO06 0x40
 			MX8MP_IOMUXC_GPIO1_IO07__GPIO1_IO07 0x40
 			MX8MP_IOMUXC_GPIO1_IO08__GPIO1_IO08 0x40
 			MX8MP_IOMUXC_GPIO1_IO09__GPIO1_IO09 0x40
@@ -413,10 +429,26 @@
 		>;
 	};
 
+	pinctrl_ecspi3: ecspi3grp {
+		fsl,pins = <
+			MX8MP_IOMUXC_UART1_RXD__ECSPI3_SCLK		0x92
+			MX8MP_IOMUXC_UART1_TXD__ECSPI3_MOSI		0x92
+			MX8MP_IOMUXC_UART2_RXD__ECSPI3_MISO		0x92
+			MX8MP_IOMUXC_UART2_TXD__GPIO5_IO25	 	0x150
+		>;
+	};
+
 	pinctrl_i2c1: i2c1grp {
 		fsl,pins = <
 			MX8MP_IOMUXC_I2C1_SCL__I2C1_SCL		0x400001c2
 			MX8MP_IOMUXC_I2C1_SDA__I2C1_SDA		0x400001c2
+		>;
+	};
+
+	pinctrl_i2c2: i2c2grp {
+		fsl,pins = <
+			MX8MP_IOMUXC_I2C2_SCL__I2C2_SCL		0x400001c2
+			MX8MP_IOMUXC_I2C2_SDA__I2C2_SDA		0x400001c2
 		>;
 	};
 
