@@ -194,6 +194,26 @@
 	status = "okay";
 };
 
+&ecspi2 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&pinctrl_ecspi2>;
+	cs-gpios = <&gpio5 13 GPIO_ACTIVE_LOW>;
+	status = "okay";
+
+	#address-cells = <1>;
+	#size-cells = <0>;
+	eeprom@0 {
+		pinctrl-0 = <&pinctrl_eeprom_wp>;
+		compatible = "onsemi,cat25640", "atmel,at25";
+		reg = <0>;
+		spi-max-frequency = <20000000>;
+		wp-gpios = <&gpio1 0 GPIO_ACTIVE_LOW>;
+		pagesize = <64>;
+		size = <8192>;
+		address-width = <16>;
+	};
+};
+
 &uart1 {
 	/* rs485 */
 	pinctrl-names = "default";
@@ -354,6 +374,21 @@
 	pinctrl_gpio3: gpio3grp {
 		fsl,pins = <
 			MX8MP_IOMUXC_NAND_DATA03__GPIO3_IO09 0x40
+		>;
+	};
+
+	pinctrl_eeprom_wp: eepromwpgrp {
+		fsl,pins = <
+			MX8MP_IOMUXC_GPIO1_IO00__GPIO1_IO00		0x40
+		>;
+	};
+
+	pinctrl_ecspi2: ecspi2grp {
+		fsl,pins = <
+			MX8MP_IOMUXC_ECSPI2_SCLK__ECSPI2_SCLK	0x92
+			MX8MP_IOMUXC_ECSPI2_MOSI__ECSPI2_MOSI	0x92
+			MX8MP_IOMUXC_ECSPI2_MISO__ECSPI2_MISO	0x92
+			MX8MP_IOMUXC_ECSPI2_SS0__GPIO5_IO13 	0x150
 		>;
 	};
 
