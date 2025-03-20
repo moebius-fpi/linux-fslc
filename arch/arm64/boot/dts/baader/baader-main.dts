@@ -188,6 +188,16 @@
 			};
 		};
 	};
+
+	rtc@51 {
+		compatible = "microcrystal,rv3032";
+		reg = <0x51>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&pinctrl_rtc>;
+		interrupts-extended = <&gpio5 9 IRQ_TYPE_LEVEL_LOW>;
+		trickle-resistor-ohms = <1000>;
+		trickle-voltage-millivolt = <4400>;
+	};
 };
 
 &i2c2 {
@@ -486,6 +496,11 @@
 			MX8MP_IOMUXC_UART4_RXD__UART4_DCE_RX 0x140
 			MX8MP_IOMUXC_UART4_TXD__UART4_DCE_TX 0x140
 		>;
+	};
+
+	pinctrl_rtc: rtcgrp {
+		fsl,pins =
+			<MX8MP_IOMUXC_ECSPI1_SS0__GPIO5_IO09                                                  0x1c4>;
 	};
 
 	pinctrl_wdog: wdoggrp {
